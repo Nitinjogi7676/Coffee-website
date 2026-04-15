@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    @apply bg-gray-200 animate-pulse relative overflow-hidden;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent animate-[shimmer_1.5s_infinite];
+  }
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+}
+
+@layer base {
+  :root {
+    --color-primary-dark: #000000;
+    --color-primary: #0a0a0a;
+    --color-primary-light: #111111;
+
+    --color-bg-main: #0a0a0a;
+    --color-bg-light: #111111;
+    --color-white: #ffffff;
+
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #b0b0b0;
+    --color-text-muted: #808080;
+
+    --color-accent: #ffffff;
+
+    --space-1: 8px;
+    --space-2: 12px;
+    --space-3: 16px;
+    --space-4: 20px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 40px;
+    --space-8: 64px;
+  }
+
+  body {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  .font-serif {
+    font-family: 'DM Serif Display', serif;
+  }
+}
+
+@layer components {
+  /* Headings */
+  .heading-xl, .heading-lg, .heading-md {
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .heading-xl {
+    font-size: 48px;
+    font-weight: 700;
+  }
+
+  .heading-lg {
+    font-size: 32px;
+    font-weight: 700;
+  }
+
+  .heading-md {
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  /* Body */
+  .text-lg {
+    font-size: 18px;
+  }
+
+  .text-md {
+    font-size: 16px;
+  }
+
+  .text-sm {
+    font-size: 14px;
+  }
+
+  /* Special */
+  .price-text {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .button-text {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* Grid System */
+  .container-custom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  /* Button Component */
+  .button-primary {
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .button-secondary {
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid #333333;
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  
+  .button-secondary:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  /* Card Component */
+  .card {
+    background: #1F1F1F;
+    border: 1px solid #2A2A2A;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .card-image {
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .card-price {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 8px 0;
+  }
+
+  /* Input Field */
+  .input {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid #333333;
+    background: #111111;
+    color: #ffffff;
+  }
+  .input:focus {
+    outline: none;
+    border-color: #ffffff;
+    box-shadow: 0 0 5px rgba(255,255,255,0.2);
+  }
+
+  /* Rating */
+  .rating {
+    color: #D4AF37;
+    font-size: 14px;
+  }
+
+  /* Navbar */
+  .navbar-custom {
+    height: 80px;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+  }
+
+  /* Footer */
+  .footer-custom {
+    background: #000000;
+    color: #ffffff;
+    padding: 64px;
+    border-top: 1px solid #222222;
+  }
+
+  .bg-coffee-radial {
+    background: radial-gradient(circle, #1F1F1F 0%, #111111 60%, #000000 100%);
+  }
+
+  .footer-text {
+    font-size: 14px;
+    color: #808080;
+  }
+}

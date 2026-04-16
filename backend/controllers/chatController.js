@@ -1,7 +1,7 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const Product = require('../models/Product');
 
-const genAI = new GoogleGenerativeAI("AIzaSyAgkfU2XPtZ37Y6Ccz6YppmX3d4JRHs04k");
+const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
 
 const SYSTEM_PROMPT = `You are the exclusive AI Sommelier for "Coffee Haven". 
 STRICT GUIDELINES:
